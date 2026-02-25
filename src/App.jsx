@@ -1,35 +1,91 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useEffect, useState } from 'react'
 import './App.css'
+import Searchbar from './components/Searchbar';
+import Searchresult from './components/Searchresult';
+import searchMovie from './tmdb';
+import { generateId } from './utilities';
+import Playlists from './components/Playlists';
+import SelectedPlaylist from './components/SelectedPlaylist';
+
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  // const [count, setCount] = useState(0);
+  // const [search, setSearch] = useState('init search');
+  // const [result, setResult] = useState([]);
+  // const [playlists, setPlaylists] = useState([]);
+
+  /*
+  // reçoit la recherche depuis Searchbar
+  const handleSearch = (search) => {
+    setSearch(search);
+    alert("submitted " + search);
+  }
+
+  // useEffect qui rafraichit la recherche à chaque fois qu'elle change
+  useEffect(() => {
+    alert('useEffect');
+    searchMovie();
+  }, [search]);
+
+  // reçoit les films à ajouter à la playlist en cours
+  const addToPlaylist = (movies) => {
+    //setSearch(search);
+    alert("add movies to playlist " + movies);
+  }
+  */
+
+  /*
+  TODO
+  Mettre en place un générateur d'id pour les paylists
+  */
+
+  const [playlists, setPlaylists] = useState([{ id: generateId(), name: 'Rock', items: [] }, { id: generateId(), name: 'Reggae', items: [] }]);
+  const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
+
+  // Supprimer une playlist
+  const removeFromPlaylists = (id) => {
+    setPlaylists((prev) => prev.filter((t) => t.id !== id));
+    if (selectedPlaylistId === id) {
+      setSelectedPlaylistId(null);
+    }
+  }
+
+  // Créer une playlist
+  const addToPlaylists = (playlist) => {
+    setPlaylists((prev) => {
+      return [{ id: generateId(), name: playlist, items: [{ id: 1, title: 'oui' }, { id: 2, title: 'non' }] }, ...prev];
+    });
+  }
+
+  // Sélectionner une playlist
+  const selectPlaylistId = (id) => {
+    setSelectedPlaylistId(id);
+  }
+
+  const addMovieToPlaylist = (item) => {
+
+
+  }
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <h1>Jammming</h1>
+      <div className="content">
+        <Playlists playlists={playlists} removeFromPlaylists={removeFromPlaylists} addToPlaylists={addToPlaylists} selectPlaylistId={selectPlaylistId} />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+      <div className="content">
+        <SelectedPlaylist playlists={playlists} selectedPlaylistId={selectedPlaylistId} addMovieToPlaylist={addMovieToPlaylist} />
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <div className="content">
+        <h2>Player</h2>
+      </div>
     </>
+    /*
+    <Searchbar search={search} handleSearch={handleSearch} />
+    <Searchresult search={search} result={result} addToPlaylist={addToPlaylist} />
+    */
   )
 }
 
-export default App
+export default App;
