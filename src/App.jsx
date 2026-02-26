@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import Searchbar from './components/Searchbar';
 import Searchresult from './components/Searchresult';
-import searchMovie from './tmdb';
 import { generateId } from './utilities';
 import Playlists from './components/Playlists';
 import SelectedPlaylist from './components/SelectedPlaylist';
@@ -42,7 +41,15 @@ function App() {
 
   const [playlists, setPlaylists] = useState([{ id: generateId(), name: 'Rock', items: [] }, { id: generateId(), name: 'Reggae', items: [] }]);
   const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
+  const [moviesResult, setMoviesResult] = useState(null);
 
+  // PLAYLISTS
+  // Créer une playlist
+  const addToPlaylists = (playlist) => {
+    setPlaylists((prev) => {
+      return [{ id: generateId(), name: playlist, items: [] }, ...prev];
+    });
+  }
   // Supprimer une playlist
   const removeFromPlaylists = (id) => {
     setPlaylists((prev) => prev.filter((t) => t.id !== id));
@@ -50,32 +57,57 @@ function App() {
       setSelectedPlaylistId(null);
     }
   }
-
-  // Créer une playlist
-  const addToPlaylists = (playlist) => {
-    setPlaylists((prev) => {
-      return [{ id: generateId(), name: playlist, items: [{ id: 1, title: 'oui' }, { id: 2, title: 'non' }] }, ...prev];
-    });
-  }
-
   // Sélectionner une playlist
   const selectPlaylistId = (id) => {
     setSelectedPlaylistId(id);
   }
 
-  const addMovieToPlaylist = (item) => {
-
-
+  // FILMS
+  // ajouter un film a une playlist
+  const addMovieToPlaylist = (movie) => {
+    if (!selectedPlaylistId) return;
+    setPlaylists(prev =>
+      prev.map(p =>
+        p.id === selectedPlaylistId
+          ? {
+            ...p,
+            items: [...p.items, movie]
+          }
+          : p
+      )
+    );
+  };
+  // Supprimer un film de la playlist sélectionnée
+  const removePlaylistMovie = (id) => {
+    if (!selectedPlaylistId) return;
+    setPlaylists(prev =>
+      prev.map(p =>
+        p.id === selectedPlaylistId
+          ? {
+            ...p,
+            items: p.items.filter(item => item.id !== id)
+          }
+          : p
+      )
+    );
   }
 
   return (
     <>
       <h1>Jammming</h1>
       <div className="content">
-        <Playlists playlists={playlists} removeFromPlaylists={removeFromPlaylists} addToPlaylists={addToPlaylists} selectPlaylistId={selectPlaylistId} />
+        <Playlists
+          playlists={playlists}
+          removeFromPlaylists={removeFromPlaylists}
+          addToPlaylists={addToPlaylists}
+          selectPlaylistId={selectPlaylistId} />
       </div>
       <div className="content">
-        <SelectedPlaylist playlists={playlists} selectedPlaylistId={selectedPlaylistId} addMovieToPlaylist={addMovieToPlaylist} />
+        <SelectedPlaylist
+          playlists={playlists}
+          selectedPlaylistId={selectedPlaylistId}
+          addMovieToPlaylist={addMovieToPlaylist}
+          removePlaylistMovie={removePlaylistMovie} />
       </div>
       <div className="content">
         <h2>Player</h2>

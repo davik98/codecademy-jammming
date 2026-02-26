@@ -12,21 +12,18 @@ const fetchData = async (url) => {
     try {
         const response = await fetch(url, options);
         if (!response.ok) throw new Error(`Erreur HTTP: ${response.status}`);
-        const data = await response.json();
-        return data;
+        const jsonResponse = await response.json();
+        return jsonResponse;
     } catch (error) {
         console.error('Erreur:', error);
     }
 }
 
-const searchMovie = (searchTitle) => {
-
-    // alert('searchMovie');
-    const url = tmdbBaseUrl + "genre/movie/list?language=fr";
-    fetchData(url)
-        .then(data => {
-            // alert(data.genres);
-        });
+const searchMovie = async (searchTitle, page = 1) => {
+    // const url = tmdbBaseUrl + "genre/movie/list?language=fr";
+    const url = tmdbBaseUrl + `search/movie?language=fr&query=${searchTitle}&page=${page}`;
+    const data = await fetchData(url);
+    return data?.results || [];
 }
 
 export default searchMovie;

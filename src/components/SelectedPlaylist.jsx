@@ -1,10 +1,10 @@
 // import { useEffect, useState } from 'react';
 import Searchbar from './Searchbar';
 
-function SelectedPlaylist({ playlists, selectedPlaylistId }) {
+function SelectedPlaylist({ playlists, selectedPlaylistId, addMovieToPlaylist, removePlaylistMovie }) {
     if (playlists.length === 0) return null;
 
-    if (!selectedPlaylistId) {
+    if (selectedPlaylistId === null) {
         return <p>Sélectionnez une playlist</p>;
     }
 
@@ -14,11 +14,14 @@ function SelectedPlaylist({ playlists, selectedPlaylistId }) {
         <h2>Now playing {selectedPlaylist.name}</h2>
         <ul>
             {selectedPlaylist.items.map((item) => (
-                <li key={item.id}>{item.title}</li>
+                <li key={item.id}>
+                    <button onClick={() => selectMovieToPlay(item.id)}>{item.title}</button>
+                    <button onClick={() => removePlaylistMovie(item.id)}>&times;</button>
+                </li>
             ))}
         </ul>
         <h2>Ajouter un titre</h2>
-        <Searchbar />
+        <Searchbar addMovieToPlaylist={addMovieToPlaylist} />
     </>);
 }
 
