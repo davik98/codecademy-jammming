@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { searchTrailer } from './tmdb';
 
 function Player({ playMovieId }) {
-    console.log(playMovieId);
     const [trailerKey, setTrailerKey] = useState(null);
     const [loading, setLoading] = useState(false);
 
