@@ -1,7 +1,7 @@
 // import { useEffect, useState } from 'react';
 import Searchbar from './Searchbar';
 
-function SelectedPlaylist({ playlists, selectedPlaylistId, addMovieToPlaylist, removePlaylistMovie }) {
+function SelectedPlaylist({ playlists, selectedPlaylistId, addMovieToPlaylist, selectMovieToPlay, removePlaylistMovie }) {
     if (playlists.length === 0) return null;
 
     if (selectedPlaylistId === null) {

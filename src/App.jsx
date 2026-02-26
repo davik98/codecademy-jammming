@@ -1,47 +1,17 @@
 import { useEffect, useState } from 'react'
 import './App.css'
-import Searchbar from './components/Searchbar';
-import Searchresult from './components/Searchresult';
 import { generateId } from './utilities';
 import Playlists from './components/Playlists';
 import SelectedPlaylist from './components/SelectedPlaylist';
+import Player from './Player';
+import { getAccountLists } from "./tmdb";
 
 
 function App() {
 
-  // const [count, setCount] = useState(0);
-  // const [search, setSearch] = useState('init search');
-  // const [result, setResult] = useState([]);
-  // const [playlists, setPlaylists] = useState([]);
-
-  /*
-  // reçoit la recherche depuis Searchbar
-  const handleSearch = (search) => {
-    setSearch(search);
-    alert("submitted " + search);
-  }
-
-  // useEffect qui rafraichit la recherche à chaque fois qu'elle change
-  useEffect(() => {
-    alert('useEffect');
-    searchMovie();
-  }, [search]);
-
-  // reçoit les films à ajouter à la playlist en cours
-  const addToPlaylist = (movies) => {
-    //setSearch(search);
-    alert("add movies to playlist " + movies);
-  }
-  */
-
-  /*
-  TODO
-  Mettre en place un générateur d'id pour les paylists
-  */
-
   const [playlists, setPlaylists] = useState([{ id: generateId(), name: 'Rock', items: [] }, { id: generateId(), name: 'Reggae', items: [] }]);
   const [selectedPlaylistId, setSelectedPlaylistId] = useState(null);
-  const [moviesResult, setMoviesResult] = useState(null);
+  const [playMovieId, setPlayMovieId] = useState(null);
 
   // PLAYLISTS
   // Créer une playlist
@@ -91,6 +61,11 @@ function App() {
       )
     );
   }
+  // Lire un film
+  const selectMovieToPlay = (id) => {
+    setPlayMovieId(id);
+  }
+
 
   return (
     <>
@@ -107,16 +82,14 @@ function App() {
           playlists={playlists}
           selectedPlaylistId={selectedPlaylistId}
           addMovieToPlaylist={addMovieToPlaylist}
+          selectMovieToPlay={selectMovieToPlay}
           removePlaylistMovie={removePlaylistMovie} />
       </div>
       <div className="content">
-        <h2>Player</h2>
+        <Player
+          playMovieId={playMovieId} />
       </div>
     </>
-    /*
-    <Searchbar search={search} handleSearch={handleSearch} />
-    <Searchresult search={search} result={result} addToPlaylist={addToPlaylist} />
-    */
   )
 }
 

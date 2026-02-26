@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import searchMovie from '../tmdb';
+import { searchMovie } from "../tmdb";
 
 function Searchbar({ addMovieToPlaylist }) {
   const [query, setQuery] = useState("");
